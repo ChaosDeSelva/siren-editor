@@ -2862,6 +2862,24 @@
         min-height: 36px;
         max-height: 36px;
         flex-shrink: 0;
+        /* Too many controls for a phone: scroll sideways like the top toolbar */
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .preview-header::-webkit-scrollbar {
+        display: none;
+      }
+
+      .preview-header > * {
+        flex-shrink: 0;
+      }
+
+      .toolbar {
+        scrollbar-width: none;
       }
 
       .preview-header span,
@@ -3101,9 +3119,9 @@
         padding: 0 4px;
       }
 
+      /* #preview is panned and zoomed with a transform, like on desktop.
+         A fixed height with overflow here clipped tall diagrams before scaling. */
       #preview {
-        height: 100%;
-        overflow: auto;
         padding: 8px;
       }
 
