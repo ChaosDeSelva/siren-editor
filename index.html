@@ -3775,7 +3775,9 @@
     return {
       startOnLoad: false,
       theme: 'base',
-      securityLevel: 'loose',
+      // 'strict' sanitizes labels and disables click/call handlers: diagram code can
+      // arrive from a #share= link written by anyone, so it must never run script.
+      securityLevel: 'strict',
       logLevel: 'fatal',
       flowchart: {
         useMaxWidth: false,
@@ -7257,7 +7259,7 @@
       const { svg } = await mermaid.render(id, code);
       container.innerHTML = svg;
     } catch (err) {
-      container.innerHTML = `<div style="color:var(--red);padding:12px;">Preview error: ${err.message}</div>`;
+      container.innerHTML = `<div style="color:var(--red);padding:12px;">Preview error: ${escapeHtml(String(err && err.message || err))}</div>`;
     }
   }
 
@@ -8158,17 +8160,20 @@
     repoContexts.forEach((repo, i) => {
       const chip = document.createElement('span');
       chip.className = 'repo-chip';
-      chip.innerHTML = `${repo.name} (${repo.files.length})<button onclick="removeRepo(${i})" title="Remove">&times;</button>`;
+      chip.innerHTML = `${escapeHtml(repo.name)} (${repo.files.length})<button onclick="removeRepo(${i})" title="Remove">&times;</button>`;
       chatReposBar.appendChild(chip);
     });
   }
 
   // ── Chat Message Rendering ──
   function renderMarkdown(text) {
-    // Protect code blocks from further processing
+    // AI replies are untrusted: escape all HTML first, then add only our own tags.
+    text = String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
+
+    // Protect code blocks from further processing (already escaped above)
     const codeBlocks = [];
     let html = text.replace(/```(\w*)\n?([\s\S]*?)```/g, (_, lang, code) => {
-      codeBlocks.push(`<pre><code>${code.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</code></pre>`);
+      codeBlocks.push(`<pre><code>${code}</code></pre>`);
       return `\x00CB${codeBlocks.length - 1}\x00`;
     });
 
