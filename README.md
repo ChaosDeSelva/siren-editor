@@ -78,3 +78,7 @@ Siren Editor runs entirely in your browser. There is no backend.
 
 The app is a single static `index.html`, so it can be served straight from the repository:
 Settings > Pages > Deploy from a branch > `main` / root.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
