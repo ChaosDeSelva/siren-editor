@@ -1,0 +1,13 @@
+{
+  "name": "siren-editor",
+  "version": "1.0.0",
+  "description": "A browser-based diagram editor with live preview, AI chat, and project management",
+  "private": true,
+  "scripts": {
+    "build": "mkdir -p min && html-minifier-terser index.html -o min/index.html --collapse-whitespace --collapse-boolean-attributes --remove-comments --minify-js --minify-css",
+    "clean": "rm -rf min"
+  },
+  "devDependencies": {
+    "html-minifier-terser": "^7.2.0"
+  }
+}
